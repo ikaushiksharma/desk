@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { notion, parsePractice } from "./notion.mjs";
-import { filterJobs } from "./views.mjs";
-import { jobs } from "./sample.js";
+import { notion, parsePractice } from "../lib/server/notion.mjs";
+import { filterJobs } from "../lib/views.mjs";
+import { jobs } from "./fixtures/sample.js";
 
 test("saved views and search", () => {
   const find = (v, s = "") => filterJobs(jobs, v, s);
@@ -90,7 +90,7 @@ test("practice progress survives refresh and reuses the same checkbox", async (t
   assert.equal(parsePractice(blocks)[0].questions[1].status, "Done");
 });
 
-import { jobViews, readRoute, routeUrl } from "./routes.mjs";
+import { jobViews, readRoute, routeUrl } from "../lib/routes.mjs";
 const parse = (path) => readRoute(new URL(path, "http://localhost"));
 test("job links round-trip all views, query text, filters, page and details", () => {
   for (const [view, slug] of jobViews.entries()) {

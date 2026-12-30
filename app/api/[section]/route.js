@@ -1,6 +1,6 @@
-import { database, unseal } from "../../../lib/storage.mjs";
-import { notion } from "../../../notion.mjs";
-import { statuses, practiceStatuses } from "../../../views.mjs";
+import { database, unseal } from "../../../lib/server/storage.mjs";
+import { notion } from "../../../lib/server/notion.mjs";
+import { statuses, practiceStatuses } from "../../../lib/views.mjs";
 import { createHash, randomUUID } from "node:crypto";
 export const maxDuration = 60;
 const reply = (data, status = 200) =>

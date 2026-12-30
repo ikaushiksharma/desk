@@ -1,4 +1,4 @@
-import { database, seal, unseal } from "../lib/storage.mjs";
+import { database, seal, unseal } from "../lib/server/storage.mjs";
 import { readFileSync } from "node:fs";
 try {
   const { username, hash, salt, token } = JSON.parse(

@@ -15,15 +15,15 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
-import { practiceStatuses } from "@/views.mjs";
-import { slug, practiceSorts } from "@/routes.mjs";
+import { practiceStatuses } from "@/lib/views.mjs";
+import { slug, practiceSorts } from "@/lib/routes.mjs";
 import {
   Link,
   Pick,
   Metrics,
   SearchBar,
   date,
-} from "@/components/desk-controls";
+} from "./desk-controls";
 
 function Lines({ lines }) {
   return lines.map(({ code, text, links }, i) => (

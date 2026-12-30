@@ -20,15 +20,15 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { statuses, views, filterJobs } from "@/views.mjs";
-import { jobSorts } from "@/routes.mjs";
+import { statuses, views, filterJobs } from "@/lib/views.mjs";
+import { jobSorts } from "@/lib/routes.mjs";
 import {
   Link,
   Pick,
   Metrics,
   SearchBar,
   date,
-} from "@/components/desk-controls";
+} from "./desk-controls";
 
 function Status({ row, save, busy }) {
   return (

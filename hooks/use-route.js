@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { readRoute, routeUrl } from "@/routes.mjs";
+import { readRoute, routeUrl } from "@/lib/routes.mjs";
 
 export function useRoute() {
   const [route, setRoute] = useState(() => readRoute(location));

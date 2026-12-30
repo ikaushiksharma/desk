@@ -2,6 +2,16 @@
 
 A personal job tracker and interview practice app built with Next.js and MongoDB. Go handles login, session checks and logout. Next.js JavaScript routes read and update Notion. The application makes no runtime filesystem writes.
 
+## Project structure
+
+- `app/` contains the Next.js layout, global styles and page that manages the session and sign-in screen.
+- `app/api/` contains the Go auth handler and its Go test, plus the JavaScript jobs and practice endpoints.
+- `components/desk/` contains the workspace, lazy-loaded views and their shared controls. Reusable shadcn components live in `components/ui/`.
+- `hooks/` connects React to browser history and URL state.
+- `lib/` contains the browser API client, URL parsing, filters and shared utilities. Keep MongoDB, encryption and Notion access in `lib/server/`.
+- `tests/` holds JavaScript tests and sample records in `fixtures/`.
+- `scripts/` holds the one-time account migration.
+
 ## Deploy to Vercel
 
 Import this repository as a Next.js project. Use the repository root, the default build command and the default output directory. Set both sensitive production variables using the values from your private local environment.

@@ -1,5 +1,5 @@
 import { GeistSans } from "geist/font/sans";
-import "../style.css";
+import "./globals.css";
 export const metadata = {
   title: "Desk · Career workspace",
   icons: { icon: "/desk.svg" },

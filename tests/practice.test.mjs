@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { MongoClient } from "mongodb";
-import { PATCH } from "./app/api/[section]/route.js";
-import { seal } from "./lib/storage.mjs";
+import { PATCH } from "../app/api/[section]/route.js";
+import { seal } from "../lib/server/storage.mjs";
 
 const uri = process.env.DESK_TEST_MONGODB_URI;
 test(
