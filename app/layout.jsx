@@ -1,4 +1,4 @@
-import "@fontsource-variable/inter";
+import { GeistSans } from "geist/font/sans";
 import "../style.css";
 export const metadata = {
   title: "Desk · Career workspace",
@@ -6,7 +6,11 @@ export const metadata = {
 };
 export default function Layout({ children }) {
   return (
-    <html className="dark" lang="en">
+    <html
+      className={`dark antialiased ${GeistSans.variable}`}
+      lang="en"
+      dir="ltr"
+    >
       <body>{children}</body>
     </html>
   );

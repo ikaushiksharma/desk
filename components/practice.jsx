@@ -46,7 +46,7 @@ function Lines({ lines }) {
     </div>
   ));
 }
-function Practice({ rows, busy, save, navigation }) {
+export default function Practice({ rows, busy, save, navigation }) {
   const { route, navigate } = navigation;
   const { query, topic: requestedTopic, status: filter, sort, open } = route;
   const all = useMemo(
@@ -200,8 +200,4 @@ function Practice({ rows, busy, save, navigation }) {
       </section>
     </>
   );
-}
-
-export default function Panel({ fallback, ...props }) {
-  return props.rows ? <Practice {...props} /> : fallback;
 }

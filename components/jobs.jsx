@@ -43,7 +43,7 @@ function Status({ row, save, busy }) {
   );
 }
 
-function Jobs({ rows, save, busy, error, navigation }) {
+export default function Jobs({ rows, save, busy, error, navigation }) {
   const { route, navigate } = navigation;
   const { view, query, status, sort, page, id } = route;
   const list = useMemo(
@@ -277,8 +277,4 @@ function Jobs({ rows, save, busy, error, navigation }) {
       )}
     </>
   );
-}
-
-export default function Panel({ fallback, ...props }) {
-  return props.rows ? <Jobs {...props} /> : fallback;
 }

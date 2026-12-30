@@ -16,8 +16,16 @@ import (
 	"time"
 )
 
-var connect = sync.OnceValues(func() (*mongo.Client, error) {
-	return mongo.Connect(options.Client().ApplyURI(os.Getenv("MONGODB_URI")).SetMaxPoolSize(5).SetServerSelectionTimeout(6 * time.Second))
+var connect = sync.OnceValues(func() (*mongo.Database, error) {
+	uri, ok := os.LookupEnv("MONGODB_URI")
+	if !ok || uri == "" {
+		return nil, os.ErrInvalid
+	}
+	client, err := mongo.Connect(options.Client().ApplyURI(uri).SetMaxPoolSize(5).SetServerSelectionTimeout(6 * time.Second))
+	if err != nil {
+		return nil, err
+	}
+	return client.Database("desk"), nil
 })
 
 func GET(w http.ResponseWriter, r *http.Request)  { handle(w, r) }
@@ -37,12 +45,11 @@ func handle(w http.ResponseWriter, r *http.Request) {
 		fail(403, "Invalid origin.")
 		return
 	}
-	client, err := connect()
-	if err != nil || os.Getenv("MONGODB_URI") == "" {
+	db, err := connect()
+	if err != nil {
 		unavailable()
 		return
 	}
-	db := client.Database("desk")
 	sessions := db.Collection("sessions")
 	ctx := r.Context()
 	result := bson.M{"configured": true}

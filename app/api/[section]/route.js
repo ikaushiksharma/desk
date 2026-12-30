@@ -1,7 +1,7 @@
 import { database, unseal } from "../../../lib/storage.mjs";
 import { notion } from "../../../notion.mjs";
 import { statuses, practiceStatuses } from "../../../views.mjs";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 export const maxDuration = 60;
 const reply = (data, status = 200) =>
   Response.json(data, {
@@ -47,7 +47,37 @@ async function handler(req, { params }) {
     )
       return reply({ error: "Invalid request." }, 400);
     if (jobs) return reply(await client.update(id, status, previous));
-    return reply(await client.mark(id, status, previous));
+    // Serialize the archive read and write across serverless instances.
+    // An abandoned lease expires after the route's maximum lifetime.
+    const locks = db.collection("practiceLocks");
+    const ownerId = randomUUID();
+    try {
+      await locks.updateOne(
+        { _id: id, expires: { $lte: new Date() } },
+        {
+          $set: {
+            ownerId,
+            expires: new Date(Date.now() + (maxDuration + 30) * 1000),
+          },
+        },
+        { upsert: true },
+      );
+    } catch (error) {
+      // An active lease does not match the filter, so the unique _id blocks the insert.
+      if (error.code === 11000)
+        return reply(
+          {
+            error: "This question is being saved. Refresh before trying again.",
+          },
+          409,
+        );
+      throw error;
+    }
+    try {
+      return reply(await client.mark(id, status, previous));
+    } finally {
+      await locks.deleteOne({ _id: id, ownerId });
+    }
   } catch (e) {
     return reply(
       {

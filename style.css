@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark,.dark *));
 @theme {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --color-background: #101017;
   --color-foreground: #f4f3fc;
   --color-primary: #7154e8;
@@ -34,11 +35,24 @@ body {
     var(--bg);
   min-height: 100vh;
   color: var(--color-foreground);
-  font:
-    14px/1.5 "Inter Variable",
-    sans-serif;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.metric b,
+.row,
+.question time,
+.questionHead,
+footer,
+.board h3 {
   font-variant-numeric: tabular-nums;
+}
+h1 {
+  text-wrap: balance;
+}
+p,
+.lines {
+  text-wrap: pretty;
 }
 button,
 [role="option"] {
@@ -88,9 +102,9 @@ header .wrap {
   gap: 60px;
 }
 .brand {
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 730;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
   gap: 10px;
 }
 .brand span,
@@ -150,7 +164,7 @@ time {
 }
 small {
   display: block;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 main {
   padding: 31px 0 68px;
@@ -160,10 +174,10 @@ main {
   gap: 8px;
 }
 h1 {
-  font-size: 32px;
+  font-size: 2rem;
   line-height: 1.2;
   font-weight: 650;
-  letter-spacing: -0.047em;
+  letter-spacing: -0.02em;
 }
 .title p,
 .center p {
@@ -226,7 +240,7 @@ section {
 .metricTitle {
   gap: 9px;
   color: #cecedc;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 520;
 }
 .metricTitle svg {
@@ -234,10 +248,10 @@ section {
 }
 b {
   display: block;
-  font-size: 31px;
+  font-size: 1.9375rem;
   font-weight: 630;
   line-height: 1.15;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   margin-top: 12px;
 }
 .bars {
@@ -269,7 +283,7 @@ b {
 .views button {
   gap: 7px;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 540;
   padding: 18px 0 16px;
   border-bottom: 2px solid transparent;
@@ -301,7 +315,7 @@ b {
 form input {
   height: 39px;
   border-radius: 9px;
-  font-size: 13px;
+  font-size: 0.875rem;
   border: 1px solid #545465;
   background: #111119;
   color: var(--color-foreground);
@@ -322,7 +336,7 @@ form input {
 }
 [data-slot="select-item"] {
   padding: 8px 34px 8px 10px;
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 [data-slot="select-content"] {
   box-shadow:
@@ -340,7 +354,7 @@ form input {
   padding: 14px 22px;
   border-top: 1px solid var(--line);
   color: #c4c4d1;
-  font-size: 13px;
+  font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
 .headings,
@@ -348,7 +362,7 @@ form input {
   font-weight: 530;
   color: var(--muted);
   background: #191923;
-  font-size: 12px;
+  font-size: 0.75rem;
   padding-block: 11px;
 }
 .role {
@@ -360,7 +374,7 @@ form input {
 }
 strong {
   font-weight: 590;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .role small {
   margin-top: 2px;
@@ -368,9 +382,9 @@ strong {
 .logo {
   width: 39px;
   height: 39px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 650;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   background: #2e2e40;
   color: #dedcee;
   border-radius: 11px;
@@ -422,7 +436,7 @@ strong {
 .status[data-slot] {
   height: 30px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 550;
   gap: 7px;
   background: color-mix(in srgb, var(--tone) 11%, transparent);
@@ -454,7 +468,7 @@ footer {
   gap: 8px;
   justify-content: end;
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 footer button:first-child {
@@ -479,7 +493,7 @@ footer button:first-child {
   border-color: #403954;
 }
 .center h1 {
-  font-size: 27px;
+  font-size: 1.6875rem;
 }
 .center form button {
   height: 42px;
@@ -508,7 +522,7 @@ article {
   gap: 12px;
 }
 article p {
-  font-size: 13px;
+  font-size: 0.8125rem;
   max-height: 80px;
   overflow: auto;
   overscroll-behavior: contain;
@@ -531,7 +545,7 @@ h3 {
 [data-slot="dialog-title"] {
   padding-right: 25px;
   line-height: 1.4;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 form input {
   margin-top: 6px;
@@ -571,11 +585,11 @@ dd {
 }
 .topic {
   color: var(--purple);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 .question time {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 [data-slot="accordion-item"] {
   border-color: var(--line);
@@ -588,6 +602,7 @@ dd {
   gap: 14px;
   text-decoration: none;
   font-weight: 550;
+  line-height: 1.5;
   padding: 19px 0;
   overflow-wrap: anywhere;
 }
@@ -605,8 +620,9 @@ dd {
   overflow-wrap: anywhere;
   color: #c6c5d6;
   margin: 0 0 14px;
-  max-width: 88ch;
-  line-height: 1.75;
+  max-width: 72ch;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 .lines a {
   display: flex;
@@ -662,6 +678,10 @@ pre {
   }
 }
 @media (max-width: 760px) {
+  .search input,
+  form input {
+    font-size: 1rem;
+  }
   header .wrap {
     height: auto;
     flex-wrap: wrap;
@@ -674,20 +694,20 @@ pre {
   }
   header [data-slot="tabs-trigger"] {
     padding-inline: 4px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   main {
     padding-top: 22px;
   }
   h1 {
-    font-size: 25px;
+    font-size: 1.5625rem;
   }
   .title p {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .title [data-slot="button"] {
     padding-inline: 10px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .metrics {
     grid-template-columns: 1fr 1fr;
@@ -698,11 +718,11 @@ pre {
     padding: 13px;
   }
   .metricTitle {
-    font-size: 12px;
+    font-size: 0.75rem;
     gap: 6px;
   }
   b {
-    font-size: 24px;
+    font-size: 1.5rem;
     margin-top: 9px;
   }
   .bars {
@@ -741,22 +761,22 @@ pre {
     gap: 9px;
   }
   .role strong {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .logo {
     width: 32px;
     height: 32px;
-    font-size: 11px;
+    font-size: 0.75rem;
   }
   .row > :nth-child(4) {
     padding-left: 41px;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .row > :nth-child(5) {
     justify-self: end;
   }
   .status[data-slot] {
-    font-size: 11px;
+    font-size: 0.75rem;
     gap: 5px;
     padding: 0 7px;
     height: 32px;
@@ -771,7 +791,7 @@ pre {
   }
   .question .topic {
     grid-column: 1;
-    font-size: 12px;
+    font-size: 0.75rem;
     margin-left: 25px;
   }
   .question time {
@@ -790,7 +810,7 @@ pre {
     gap: 8px;
   }
   .question time {
-    font-size: 12px;
+    font-size: 0.75rem;
     margin-left: 25px;
   }
   [data-slot="accordion-content"] {
@@ -840,7 +860,7 @@ pre {
     margin-left: 0;
   }
   .metricTitle {
-    font-size: 11px;
+    font-size: 0.75rem;
   }
 }
 .shimmer {

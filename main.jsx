@@ -89,10 +89,16 @@ function Login({ onLogin }) {
     </form>
   );
 }
-const Jobs = dynamic(() => import("./components/jobs"), {
+// Start the view import alongside its query, and mount its hooks once data arrives.
+function panel({ default: View }) {
+  return function Panel({ fallback, ...props }) {
+    return props.rows ? <View {...props} /> : fallback;
+  };
+}
+const Jobs = dynamic(() => import("./components/jobs").then(panel), {
   loading: () => <LoadingPanel tab="jobs" />,
 });
-const Practice = dynamic(() => import("./components/practice"), {
+const Practice = dynamic(() => import("./components/practice").then(panel), {
   loading: () => <LoadingPanel tab="practice" />,
 });
 const workspaceKey = (user, tab) => ["workspace", user, tab];

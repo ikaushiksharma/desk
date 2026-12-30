@@ -13,7 +13,11 @@ Make sure MongoDB permits connections from your deployment. Deploy and sign in w
 
 ## Local development
 
-Install Node.js 22.13 or newer, pnpm and Go 1.25.6 or newer. Set the same two variables in .env.local, run `pnpm install` and `pnpm dev`, then open http://127.0.0.1:4317. For production builds run `pnpm build` followed by `pnpm start`. Run `pnpm test` and `go test ./...` for offline checks.
+Install Node.js 22.13 or newer, pnpm and Go 1.25.6 or newer. Set the same two variables in .env.local, run `pnpm install` and `pnpm dev`, then open http://127.0.0.1:4317. For production builds run `pnpm build` followed by `pnpm start`. Run `pnpm test` for offline checks.
+
+### Integration tests
+
+Set `DESK_TEST_MONGODB_URI` to a disposable MongoDB server, then run `pnpm test` and `go test -count=1 ./...`. Both suites skip database tests when this variable is absent. Each integration test creates and drops a randomly named database. The tests exercise overlapping practice saves with simulated Notion responses and the Go login, session and logout handlers with a test account.
 
 ## Account and sessions
 
@@ -24,6 +28,8 @@ The one-time local command `pnpm migrate` reads the legacy .desk.json file, crea
 Refresh retrieves current records. Job edits update only Status. The saved view filters reflect the Notion configuration at build time. The default Visa filter is available separately from All jobs.
 
 Practice uses the archive's dated level-two headings and top-level numbered problems, checkboxes and design, JavaScript and React prompts. Interview prep lists every parsed question across all dates. Search and filter by Pending, Needs revision or Done. The first status edit adds a linked Notion checkbox after the question. Desk uses an unchecked Practiced checkbox for Pending, an unchecked Needs revision checkbox for revision and a checked checkbox for Done. Existing Practiced checkboxes continue to work. If the question itself is a Notion checkbox, Desk uses its checked state and an orange background for revision. New archive formats or nested questions may require a parser update. If a save fails, refresh before retrying.
+
+Practice saves use a MongoDB lock per question in `practiceLocks`. If another tab is already saving the same question, Desk returns HTTP 409. Wait for the first save to finish and refresh before retrying. A stopped function's lock can be reclaimed after 90 seconds.
 
 The summary bars count items on the last 14 dates represented in the data. Jobs use Date Found and practice uses the set date. Hover over a bar for the date and count.
 
