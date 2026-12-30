@@ -1,0 +1,5 @@
+.desk.json
+.env*
+.DS_Store
+.next/
+dist/

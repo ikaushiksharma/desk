@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.desk.json
+.env*
+.DS_Store
+.vercel/
+*.log
+.next/
