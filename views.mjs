@@ -19,13 +19,11 @@ export const views = [
 export function filterJobs(rows, view, search, status, sort) {
   const date =
     view === 2 ? "Follow-up" : view === 4 ? "Date Applied" : "Date Found";
+  const term = search.trim().toLowerCase();
   const visible = rows.filter(
     (r) =>
       (!status || status === r.Status) &&
-      Object.values(r)
-        .join(" ")
-        .toLowerCase()
-        .includes(search.trim().toLowerCase()) &&
+      (!term || Object.values(r).join(" ").toLowerCase().includes(term)) &&
       (view !== 2 ||
         (r["Follow-up"] &&
           ["Applied", "Pending", "In Progress"].includes(r.Status))) &&

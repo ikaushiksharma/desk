@@ -79,7 +79,7 @@ test("practice progress survives refresh and reuses the same checkbox", async (t
     "Needs revision",
     "Pending",
   ]) {
-    await db.mark("two", status, previous);
+    await notion("mock").mark("two", status, previous);
     assert.equal((await db.practice())[0].questions[1].status, status);
     previous = status;
   }
@@ -165,4 +165,40 @@ test("archive labels drive topics without a list of subjects", () => {
     day.questions.map((q) => q.topic),
     ["Uncategorized", "SQL", "Distributed systems", "CSS"],
   );
+});
+
+test("native practice checkboxes keep the question text on revision and completion", async (t) => {
+  const block = {
+    id: "task",
+    type: "to_do",
+    to_do: {
+      rich_text: [{ plain_text: "SQL · Joins" }],
+      checked: false,
+      color: "default",
+    },
+  };
+  const heading = {
+    type: "heading_2",
+    heading_2: { rich_text: [{ plain_text: "2026-12-30" }] },
+  };
+  t.mock.method(globalThis, "fetch", async (url, { method, body }) => {
+    if (method === "PATCH") {
+      const { to_do } = JSON.parse(body);
+      assert.deepEqual(Object.keys(to_do).sort(), ["checked", "color"]);
+      Object.assign(block.to_do, to_do);
+    }
+    return Response.json(
+      url.endsWith("/task") ? block : { results: [heading, block] },
+    );
+  });
+  for (const [previous, status] of [
+    ["Pending", "Needs revision"],
+    ["Needs revision", "Done"],
+    ["Done", "Pending"],
+  ]) {
+    await notion("mock").mark("task", status, previous);
+    const [day] = await notion("mock").practice();
+    assert.equal(day.questions[0].status, status);
+    assert.equal(day.questions[0].title, "SQL · Joins");
+  }
 });

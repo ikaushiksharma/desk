@@ -16,12 +16,10 @@ async function handler(req, { params }) {
   if (!sid) return reply({ error: "Sign in again." }, 401);
   try {
     const db = database();
-    const session = await db
-      .collection("sessions")
-      .findOne({
-        _id: createHash("sha256").update(sid).digest("hex"),
-        expires: { $gt: new Date() },
-      });
+    const session = await db.collection("sessions").findOne({
+      _id: createHash("sha256").update(sid).digest("hex"),
+      expires: { $gt: new Date() },
+    });
     if (!session) return reply({ error: "Sign in again." }, 401);
     const owner = await db
       .collection("users")
@@ -40,7 +38,7 @@ async function handler(req, { params }) {
       req.headers.get("content-type") !== "application/json"
     )
       return reply({ error: "Invalid origin." }, 403);
-    const { id, status, previous } = await req.json();
+    const { id, status, previous } = (await req.json().catch(() => null)) ?? {};
     const jobs = section === "jobs";
     if (
       typeof id !== "string" ||
@@ -49,7 +47,6 @@ async function handler(req, { params }) {
     )
       return reply({ error: "Invalid request." }, 400);
     if (jobs) return reply(await client.update(id, status, previous));
-    await client.practice();
     return reply(await client.mark(id, status, previous));
   } catch (e) {
     return reply(

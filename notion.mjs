@@ -148,20 +148,9 @@ export function notion(token) {
     } while (cursor);
     return jobs ? rows.map(job) : parsePractice(rows);
   }
-  let questions = new Map();
   return {
-    async check() {
-      await api("data_sources/" + source);
-      await api("blocks/" + archive + "/children?page_size=1");
-    },
     jobs: () => list(true),
-    async practice() {
-      const days = await list(false);
-      questions = new Map(
-        days.flatMap((d) => d.questions.map((q) => [q.id, q])),
-      );
-      return days;
-    },
+    practice: () => list(false),
     async update(id, status, previous) {
       const page = await api("pages/" + id);
       if (
@@ -179,7 +168,10 @@ export function notion(token) {
       return saved;
     },
     async mark(id, status, previous) {
-      const q = questions.get(id);
+      const days = await list(false);
+      const q = days
+        .flatMap((day) => day.questions)
+        .find((question) => question.id === id);
       if (!q || q.status !== previous)
         throw Error("Refresh the practice list first.");
       if (q.status === status) return q;
