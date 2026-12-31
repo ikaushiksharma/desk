@@ -1,4 +1,4 @@
-import { useMemo, useEffect } from "react";
+import { useMemo, useEffect, useState } from "react";
 import {
   BriefcaseBusiness,
   ArrowDownUp,
@@ -55,6 +55,9 @@ export default function Jobs({ rows, save, busy, error, navigation }) {
     [view, list],
   );
   const selected = rows.find((r) => r.id === id);
+  // Keep the last record available while Radix closes the dialog.
+  const [lastJob, setLastJob] = useState(selected);
+  if (selected && selected !== lastJob) setLastJob(selected);
   const current = Math.min(page, Math.max(0, Math.ceil(list.length / 12) - 1)),
     start = current * 12;
   useEffect(() => {
@@ -237,9 +240,9 @@ export default function Jobs({ rows, save, busy, error, navigation }) {
           </>
         )}
       </section>
-      {selected && (
+      {lastJob && (
         <Dialog
-          open
+          open={!!selected}
           onOpenChange={(open) => {
             if (!open)
               history.state?.fromList
@@ -248,12 +251,12 @@ export default function Jobs({ rows, save, busy, error, navigation }) {
           }}
         >
           <DialogContent className="sm:max-w-xl">
-            <DialogTitle>{selected.Role}</DialogTitle>
-            <DialogDescription>{selected.Company}</DialogDescription>
-            {badge(selected)}
+            <DialogTitle>{lastJob.Role}</DialogTitle>
+            <DialogDescription>{lastJob.Company}</DialogDescription>
+            {badge(lastJob)}
             {error && <p role="alert">{error}</p>}
             <dl>
-              {Object.entries(selected)
+              {Object.entries(lastJob)
                 .filter(
                   ([k]) =>
                     !["Role", "Company", "Status", "id", "url"].includes(k),
@@ -271,7 +274,7 @@ export default function Jobs({ rows, save, busy, error, navigation }) {
                   </div>
                 ))}
             </dl>
-            <Link url={selected.url}>Open in Notion</Link>
+            <Link url={lastJob.url}>Open in Notion</Link>
           </DialogContent>
         </Dialog>
       )}
