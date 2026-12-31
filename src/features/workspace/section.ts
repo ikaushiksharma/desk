@@ -1,6 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
 import { workspaceKey } from "@/lib/query-client";
-import { readStoredRows } from "@/lib/stored-rows";
 import type { SectionName, StatusChange } from "@/types/desk";
 
 /** Notion data stays fresh this long. Refresh fetches sooner. */
@@ -22,12 +21,9 @@ export function sectionQuery<Row, Status extends string, Saved>(
   section: Section<Row, Status, Saved>,
   user: string,
 ) {
-  const stored = () => readStoredRows(user, section.name);
   return queryOptions({
     queryKey: workspaceKey(user, section.name),
     queryFn: section.load,
     staleTime,
-    initialData: () => stored()?.rows as Row[] | undefined,
-    initialDataUpdatedAt: () => stored()?.updatedAt,
   });
 }

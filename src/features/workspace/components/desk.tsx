@@ -1,16 +1,19 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { LoginScreen } from "@/features/auth/login-screen";
 import { api } from "@/lib/api-client";
-import { sessionKey, setSession } from "@/lib/query-client";
-import { clearStoredRows } from "@/lib/stored-rows";
+import { clearWorkspace, sessionKey, setSession } from "@/lib/query-client";
 import type { Session } from "@/types/desk";
 import { Workspace } from "./workspace";
 
-async function loadSession() {
+async function loadSession({ client }: { client: QueryClient }) {
   const session = await api.session();
   // The session may have expired while Desk was closed.
-  if (!session.user) clearStoredRows();
+  if (!session.user) clearWorkspace(client);
   return session;
 }
 

@@ -48,7 +48,7 @@ The one-time local command `pnpm migrate` reads the legacy .desk.json file, crea
 
 ## Sync
 
-Desk keeps loaded records for five hours, including across reloads. After that it shows the saved copy and updates it in the background. Refresh always retrieves current records. To change the time, edit `staleTime` in `src/features/workspace/section.ts`. The copy is stored in this browser's localStorage and removed on sign-out or when the session expires.
+Desk keeps loaded records for five hours, including across reloads. After that it shows the saved copy and updates it in the background. Refresh always retrieves current records. To change the time, edit `staleTime` in `src/features/workspace/section.ts`. TanStack Query's persister stores the copy in this browser's IndexedDB and removes it on sign-out or when the session expires. If you change the shape of the stored records, change `buster` in `src/lib/query-persistence.ts` to discard old copies.
 
 Status changes appear at once and save in the background, one at a time per section. If a save fails, the status returns to its last saved value and a message offers Refresh.
 

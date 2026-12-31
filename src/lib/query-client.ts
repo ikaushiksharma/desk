@@ -1,7 +1,6 @@
 import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
 import type { Session } from "@/types/desk";
 import { ApiError } from "./api-client";
-import { clearStoredRows, storeRows } from "./stored-rows";
 
 export const sessionKey = ["session"] as const;
 export const workspaceKey = (user: string, section: string) =>
@@ -10,11 +9,14 @@ export const workspaceKey = (user: string, section: string) =>
 const signedOut = (error: unknown) =>
   error instanceof ApiError && error.status === 401;
 
+/** Drops all loaded records, including the copy stored in IndexedDB. */
+export const clearWorkspace = (client: QueryClient) =>
+  client.removeQueries({ queryKey: ["workspace"] });
+
 /** Switches the signed-in user and drops everything the last one loaded. */
 export function setSession(client: QueryClient, session: Session) {
   client.setQueryData(sessionKey, session);
-  client.removeQueries({ queryKey: ["workspace"] });
-  if (!session.user) clearStoredRows();
+  clearWorkspace(client);
 }
 
 export function createQueryClient() {
@@ -31,16 +33,6 @@ export function createQueryClient() {
         retry: (failures, error) => failures < 1 && !signedOut(error),
       },
     },
-  });
-  client.getQueryCache().subscribe((event) => {
-    if (event.type !== "updated" || event.action.type !== "success") return;
-    const [scope, user, section] = event.query.queryKey as string[];
-    const { data, dataUpdatedAt } = event.query.state;
-    if (scope === "workspace" && user && section)
-      storeRows(user, section, {
-        rows: data as unknown[],
-        updatedAt: dataUpdatedAt,
-      });
   });
   return client;
 }
