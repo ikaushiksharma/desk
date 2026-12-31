@@ -1,0 +1,31 @@
+@custom-variant dark (&:where(.dark,.dark *));
+@theme {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --color-background: #101017;
+  --color-foreground: #f4f3fc;
+  --color-primary: #7154e8;
+  --color-primary-foreground: #fff;
+  --color-muted: #21212f;
+  --color-muted-foreground: #aaaabb;
+  --color-border: #30303e;
+  --color-input: #494959;
+  --color-popover: #20202c;
+  --color-popover-foreground: #f6f5ff;
+  --color-accent: #383052;
+  --color-accent-foreground: #f6f2ff;
+  --color-ring: #ab92ff;
+  --color-destructive: #ff919e;
+}
+:root {
+  color-scheme: dark;
+  --desk-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --bg: #0c0c12;
+  --surface: #15151e;
+  --line: #292934;
+  --muted: #aaaabb;
+  --purple: #baa5ff;
+  --border: var(--color-border);
+  --popover: var(--color-popover);
+  --popover-foreground: var(--color-foreground);
+  --radius: 12px;
+}

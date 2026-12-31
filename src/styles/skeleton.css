@@ -1,0 +1,95 @@
+.shimmer {
+  display: block;
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(100deg, #262631 32%, #3e3956 50%, #262631 68%)
+    100% 0/250% 100%;
+  animation: shimmer 1.65s ease-in-out infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -70% 0;
+  }
+}
+.opening {
+  width: 145px;
+  height: 8px;
+}
+.skeleton-card {
+  padding: 21px;
+  display: grid;
+  gap: 15px;
+}
+.skeleton-card span:first-child {
+  width: 55%;
+}
+.skeleton-card span:last-child {
+  width: 28%;
+  height: 31px;
+}
+.skeleton-tabs,
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  gap: 18px;
+  height: 56px;
+  border-bottom: 1px solid var(--line);
+}
+.skeleton-tabs span {
+  width: 14%;
+}
+.toolbar .shimmer {
+  height: 39px;
+  width: 115px;
+  border-radius: 9px;
+}
+.toolbar .shimmer:first-child {
+  width: min(370px, 45%);
+  margin-right: auto;
+}
+.skeleton-heading {
+  height: 40px;
+  background: #191923;
+}
+.skeleton-row {
+  height: 66px;
+}
+.skeleton-logo {
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+}
+.skeleton-row span:nth-last-child(2) {
+  margin-left: auto;
+  width: 14%;
+}
+.skeleton-row span:last-child {
+  height: 27px;
+  width: 12%;
+}
+@media (max-width: 760px) {
+  .skeleton-card {
+    padding: 14px;
+    gap: 10px;
+  }
+  .skeleton-card span:last-child {
+    height: 24px;
+  }
+  .toolbar .shimmer:first-child {
+    width: 100%;
+  }
+  .skeleton-row {
+    height: 90px;
+    gap: 12px;
+    padding-inline: 14px;
+  }
+  .skeleton-row span:last-child {
+    width: 24%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}

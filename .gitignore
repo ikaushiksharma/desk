@@ -6,3 +6,5 @@ dist/
 .vercel/
 *.log
 .next/
+next-env.d.ts
+*.tsbuildinfo

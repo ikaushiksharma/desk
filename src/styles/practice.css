@@ -1,0 +1,74 @@
+.questionHead,
+.question {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px 133px 155px;
+  gap: 18px;
+  padding-inline: 22px;
+}
+.questionHead {
+  border-block: 1px solid var(--line);
+}
+.question {
+  min-height: 64px;
+}
+.topic {
+  overflow-wrap: anywhere;
+  color: var(--purple);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.question time {
+  font-size: 0.8125rem;
+}
+[data-slot="accordion-item"] {
+  border-color: var(--line);
+}
+[data-slot="accordion-item"][data-state="open"] {
+  background: #1a1926;
+}
+.question [data-slot="accordion-trigger"] {
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  font-weight: 550;
+  line-height: 1.5;
+  padding: 19px 0;
+  overflow-wrap: anywhere;
+}
+.question [data-slot="accordion-trigger-icon"] {
+  order: -1;
+  margin-left: 0;
+  color: var(--purple);
+}
+[data-slot="accordion-content"] {
+  padding-inline: 53px;
+}
+.lines {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #c6c5d6;
+  margin: 0 0 14px;
+  max-width: 72ch;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.lines a {
+  display: flex;
+  width: fit-content;
+}
+pre {
+  background: #101017;
+  padding: 16px;
+  overflow: auto;
+  border-radius: 10px;
+}
+
+/* Skip layout and paint for rows that are off screen. */
+.list [data-slot="accordion-item"],
+.board article {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 65px;
+}
+.board article {
+  contain-intrinsic-size: auto 145px;
+}

@@ -1,16 +1,29 @@
 # Desk
 
-A personal job tracker and interview practice app built with Next.js and MongoDB. Go handles login, session checks and logout. Next.js JavaScript routes read and update Notion. The application makes no runtime filesystem writes.
+A personal job tracker and interview practice app built with Next.js, TypeScript and MongoDB. Next.js routes handle sign-in and read and update Notion. The application makes no runtime filesystem writes.
 
 ## Project structure
 
-- `app/` contains the Next.js layout, global styles and page that manages the session and sign-in screen.
-- `app/api/` contains the Go auth handler and its Go test, plus the JavaScript jobs and practice endpoints.
-- `components/desk/` contains the workspace, lazy-loaded views and their shared controls. Reusable shadcn components live in `components/ui/`.
-- `hooks/` connects React to browser history and URL state.
-- `lib/` contains the browser API client, URL parsing, filters and shared utilities. Keep MongoDB, encryption and Notion access in `lib/server/`.
-- `tests/` holds JavaScript tests and sample records in `fixtures/`.
-- `scripts/` holds the one-time account migration.
+```
+src/
+  app/            Pages, layout and API routes (api/auth, api/jobs, api/practice)
+  components/ui/      shadcn/ui primitives and SpotlightCard
+  components/shared/  Controls used by more than one feature
+  features/
+    applications/     Job list, board, dialog and filters
+    practice/         Interview questions and filters
+    workspace/        Header, tabs, loading, caching and saving
+    auth/             Sign-in screen
+  hooks/          URL state and clock hooks
+  lib/            Browser API client, query cache, routes, dates and constants
+  server/         MongoDB, sessions, encryption and Notion. Never import this from a component.
+  styles/         Styles by area. app/globals.css imports them in cascade order.
+  types/          Shared types
+tests/            Tests, fixtures and the test database helper
+scripts/          One-time account migration
+```
+
+Modules that the tests load directly use relative imports with a `.ts` extension, because Node runs them without a build. Components use the `@/` alias for `src/`.
 
 ## Deploy to Vercel
 
@@ -19,15 +32,15 @@ Import this repository as a Next.js project. Use the repository root, the defaul
 - `MONGODB_URI` connects to the MongoDB deployment containing the migrated account. Desk uses the `desk` database.
 - `DESK_KEY` is the same 64-character hexadecimal encryption key used during migration. A different key cannot decrypt the existing Notion token.
 
-Make sure MongoDB permits connections from your deployment. Deploy and sign in with your existing Desk login. The app uses the experimental Next.js Go route handler feature with Turbopack. The Go toolchain must be available during the build.
+Make sure MongoDB permits connections from your deployment. Deploy and sign in with your existing Desk login.
 
 ## Local development
 
-Install Node.js 22.13 or newer, pnpm and Go 1.25.6 or newer. Set the same two variables in .env.local, run `pnpm install` and `pnpm dev`, then open http://127.0.0.1:4317. For production builds run `pnpm build` followed by `pnpm start`. Run `pnpm test` for offline checks.
+Install Node.js 22.18 or newer and pnpm. Set the same two variables in .env.local, run `pnpm install` and `pnpm dev`, then open http://127.0.0.1:4317. For production builds run `pnpm build` followed by `pnpm start`. Run `pnpm typecheck` and `pnpm test` for offline checks.
 
 ### Integration tests
 
-Set `DESK_TEST_MONGODB_URI` to a disposable MongoDB server, then run `pnpm test` and `go test -count=1 ./...`. Both suites skip database tests when this variable is absent. Each integration test creates and drops a randomly named database. The tests exercise overlapping practice saves with simulated Notion responses and the Go login, session and logout handlers with a test account.
+Set `DESK_TEST_MONGODB_URI` to a disposable MongoDB server, then run `pnpm test`. Database tests are skipped when this variable is absent. Each integration test creates and drops a randomly named database. The tests exercise overlapping practice saves with simulated Notion responses and the login, session and logout routes with a test account.
 
 ## Account and sessions
 
@@ -35,15 +48,19 @@ The one-time local command `pnpm migrate` reads the legacy .desk.json file, crea
 
 ## Sync
 
-Refresh retrieves current records. Job edits update only Status. The saved view filters reflect the Notion configuration at build time. The default Visa filter is available separately from All jobs.
+Desk keeps loaded records for five hours, including across reloads. After that it shows the saved copy and updates it in the background. Refresh always retrieves current records. To change the time, edit `staleTime` in `src/features/workspace/section.ts`. The copy is stored in this browser's localStorage and removed on sign-out or when the session expires.
 
-Practice uses the archive's dated level-two headings and top-level numbered problems, checkboxes and design, JavaScript and React prompts. Interview prep lists every parsed question across all dates. Search and filter by Pending, Needs revision or Done. The first status edit adds a linked Notion checkbox after the question. Desk uses an unchecked Practiced checkbox for Pending, an unchecked Needs revision checkbox for revision and a checked checkbox for Done. Existing Practiced checkboxes continue to work. If the question itself is a Notion checkbox, Desk uses its checked state and an orange background for revision. New archive formats or nested questions may require a parser update. If a save fails, refresh before retrying.
+Status changes appear at once and save in the background, one at a time per section. If a save fails, the status returns to its last saved value and a message offers Refresh.
 
-Practice saves use a MongoDB lock per question in `practiceLocks`. If another tab is already saving the same question, Desk returns HTTP 409. Wait for the first save to finish and refresh before retrying. A stopped function's lock can be reclaimed after 90 seconds.
+Job edits update only Status. The saved view filters reflect the Notion configuration at build time. The default Visa filter is available separately from All jobs.
+
+Practice uses the archive's dated level-two headings and top-level numbered problems, checkboxes and design, JavaScript and React prompts. Interview prep lists every parsed question across all dates. Search and filter by Pending, Needs revision or Done. The first status edit adds a linked Notion checkbox after the question. Desk uses an unchecked Practiced checkbox for Pending, an unchecked Needs revision checkbox for revision and a checked checkbox for Done. Existing Practiced checkboxes continue to work. If the question itself is a Notion checkbox, Desk uses its checked state and an orange background for revision. New archive formats or nested questions may require a parser update.
+
+Practice saves use a MongoDB lock per question in `practiceLocks`. If another browser tab is already saving the same question, Desk returns HTTP 409. Wait for the first save to finish and refresh before retrying. A stopped function's lock can be reclaimed after 90 seconds.
 
 The summary bars count items on the last 14 dates represented in the data. Jobs use Date Found and practice uses the set date. Hover over a bar for the date and count.
 
-The dark interface uses shadcn/ui, Sonner, and React Bits SpotlightCard. See components/REACT-BITS-LICENSE.md.
+The dark interface uses shadcn/ui, Sonner, and React Bits SpotlightCard. See src/components/ui/REACT-BITS-LICENSE.md.
 
 ## Bookmarking views
 

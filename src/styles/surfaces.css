@@ -1,0 +1,117 @@
+.empty,
+.center {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 200px;
+  padding: 22px;
+  gap: 16px;
+}
+.center {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 35%, #2b2055aa, transparent 55%);
+}
+.center section {
+  box-shadow: 0 20px 70px #0005;
+  background: linear-gradient(145deg, #211d33, #16151f 55%);
+  border-color: #403954;
+}
+.center h1 {
+  font-size: 1.6875rem;
+}
+.center form button {
+  height: 42px;
+  margin-top: 6px;
+}
+.title + section {
+  margin-top: 26px;
+}
+.board {
+  display: flex;
+  overflow: auto;
+  gap: 12px;
+  padding: 18px;
+  background: #101018;
+}
+.board > div {
+  flex: 0 0 270px;
+}
+article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+}
+article p {
+  font-size: 0.8125rem;
+  max-height: 80px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+h3 {
+  font-weight: 600;
+}
+[data-slot="dialog-overlay"] {
+  background: #04040abe;
+}
+[data-slot="dialog-content"] {
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 26px;
+  overflow-wrap: anywhere;
+  box-shadow:
+    0 0 0 1px #464555,
+    0 30px 80px #0008;
+}
+[data-slot="dialog-title"] {
+  padding-right: 25px;
+  line-height: 1.4;
+  font-size: 1.25rem;
+}
+form input {
+  margin-top: 6px;
+}
+dl div {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid #393944;
+}
+dd {
+  white-space: pre-wrap;
+}
+[role="alert"] {
+  color: #ffc5cd;
+  background: #522333;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+[data-sonner-toast][data-type="success"] svg {
+  color: var(--purple);
+}
+
+.board h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.count {
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--color-muted);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.board-empty {
+  margin-top: 12px;
+  padding: 22px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  font-size: 0.8125rem;
+  text-align: center;
+}
