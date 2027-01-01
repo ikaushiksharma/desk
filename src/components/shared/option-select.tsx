@@ -62,9 +62,9 @@ export function FilterSelect<T extends string>({
     <LazyOptions
       {...select}
       trigger={
-        <SelectTrigger aria-label={label} className="pick">
-          <Icon />
-          {caption || select.value}
+        <SelectTrigger aria-label={label} className="max-w-full">
+          <Icon className="text-muted-foreground" />
+          <span className="truncate">{caption || select.value}</span>
         </SelectTrigger>
       }
     />
@@ -81,6 +81,7 @@ export function StatusSelect<T extends string>({
       {...select}
       trigger={
         <SelectTrigger
+          size="sm"
           aria-label={label}
           aria-busy={saving}
           className="status"

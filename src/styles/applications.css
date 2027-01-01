@@ -87,19 +87,13 @@ strong {
 [data-tone="Rejected"] {
   --tone: #ff90a4;
 }
-.status[data-slot] {
-  height: 30px;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  font-weight: 550;
-  gap: 7px;
+.status {
+  border-color: transparent;
   background: color-mix(in srgb, var(--tone) 11%, transparent);
   color: var(--tone);
-  border-color: transparent;
-  padding: 0 9px;
+  font-size: 0.75rem;
 }
-.status[data-slot] svg {
-  width: 13px;
+.status svg {
   color: inherit;
 }
 .status i,

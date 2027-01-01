@@ -48,7 +48,7 @@ function StarterDownload({ file }: { file: StarterFile }) {
   }
   return (
     <div className="starter">
-      <Button variant="outline" size="lg" onClick={download}>
+      <Button variant="outline" onClick={download}>
         <Download />
         {downloadLabels[file.kind]}
       </Button>

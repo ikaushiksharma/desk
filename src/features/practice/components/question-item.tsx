@@ -36,9 +36,9 @@ export const QuestionItem = memo(function QuestionItem({
   save: SaveQuestion;
 }) {
   return (
-    <AccordionItem value={id}>
+    <AccordionItem value={id} className="data-open:bg-muted/40">
       <div className="question">
-        <AccordionTrigger>
+        <AccordionTrigger className="items-center justify-start gap-3 py-5 wrap-anywhere max-md:py-2 **:data-[slot=accordion-trigger-icon]:order-first **:data-[slot=accordion-trigger-icon]:ml-0">
           <span>{title}</span>
         </AccordionTrigger>
         <span className="topic">{topic}</span>
@@ -51,7 +51,8 @@ export const QuestionItem = memo(function QuestionItem({
           onChange={(status) => save({ id, status })}
         />
       </div>
-      <AccordionContent>
+      {/* Automatic height: the measured one cuts text off when the window narrows. */}
+      <AccordionContent className="h-auto px-13 pb-5 max-md:px-5">
         <QuestionContent
           title={title}
           topic={topic}

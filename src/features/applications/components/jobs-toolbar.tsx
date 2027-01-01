@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { FilterSelect } from "@/components/shared/option-select";
 import { SearchBar } from "@/components/shared/search-bar";
+import { TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Navigation } from "@/hooks/use-route";
 import { jobSorts, jobStatuses } from "@/lib/constants";
 import type { JobView } from "@/types/desk";
@@ -28,16 +29,14 @@ export function JobsToolbar({ navigation }: { navigation: Navigation }) {
   return (
     <>
       <div className="views">
-        {viewTabs.map(({ view, label, icon: Icon }) => (
-          <button
-            key={view}
-            aria-pressed={route.view === view}
-            onClick={() => navigate({ view, page: 0 })}
-          >
-            <Icon size={16} />
-            {label}
-          </button>
-        ))}
+        <TabsList variant="line" aria-label="Job views">
+          {viewTabs.map(({ view, label, icon: Icon }) => (
+            <TabsTrigger key={view} value={view}>
+              <Icon />
+              {label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
       </div>
       <div className="toolbar">
         <SearchBar

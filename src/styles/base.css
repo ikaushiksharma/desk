@@ -23,24 +23,29 @@ p,
 .lines {
   text-wrap: pretty;
 }
-button,
-[role="option"] {
-  cursor: pointer;
-}
-button:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-button,
-a {
-  transition:
-    color 0.16s,
-    background-color 0.16s,
-    box-shadow 0.16s;
-}
-:focus-visible {
-  outline: 2px solid var(--purple);
-  outline-offset: 2px;
+/* In the base layer, so shadcn components can override these. */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+  button,
+  a {
+    transition:
+      color 0.16s,
+      background-color 0.16s,
+      box-shadow 0.16s;
+  }
+  :focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+  }
 }
 .wrap {
   width: min(1240px, 95%);

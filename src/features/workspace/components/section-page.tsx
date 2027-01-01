@@ -64,12 +64,7 @@ export function SectionPage({
         </div>
         <div className="actions">
           <SyncStatus saving={savingIds.size} updatedAt={updatedAt} />
-          <Button
-            variant="outline"
-            size="lg"
-            disabled={isFetching}
-            onClick={refresh}
-          >
+          <Button variant="outline" disabled={isFetching} onClick={refresh}>
             <RefreshCw className={isFetching ? "animate-spin" : ""} />
             {isFetching ? "Refreshing…" : "Refresh"}
           </Button>

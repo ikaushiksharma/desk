@@ -2,10 +2,11 @@ import { useCallback, useEffect, useMemo } from "react";
 import { Bookmark, BriefcaseBusiness, Clock3, Send } from "lucide-react";
 import { Metrics, type Metric } from "@/components/shared/metrics";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { SectionPage } from "@/features/workspace/components/section-page";
 import { useSection } from "@/features/workspace/hooks/use-section";
 import type { Navigation } from "@/hooks/use-route";
-import type { Job, JobStatus } from "@/types/desk";
+import type { Job, JobStatus, JobView } from "@/types/desk";
 import { filterJobs } from "../filter-jobs";
 import { jobsSection } from "../section";
 import { JobDialog } from "./job-dialog";
@@ -67,45 +68,54 @@ function Applications({
         active={view === "all" ? status : null}
         onChoose={(status) => navigate({ view: "all", status, page: 0 })}
       />
-      <section className="list">
-        <JobsToolbar navigation={navigation} />
-        {!list.length ? (
-          <div className="empty">
-            No matching jobs
-            <Button
-              variant="outline"
-              onClick={() =>
-                navigate({
-                  view: "all",
-                  query: "",
-                  status: "",
-                  sort: "",
-                  page: 0,
-                })
-              }
-            >
-              Show all jobs
-            </Button>
-          </div>
-        ) : view === "pipeline" ? (
-          <JobsBoard
-            jobs={list}
-            save={save}
-            savingIds={savingIds}
-            onOpen={onOpen}
-          />
-        ) : (
-          <JobsTable
-            jobs={list}
-            view={view}
-            page={page}
-            save={save}
-            savingIds={savingIds}
-            onOpen={onOpen}
-            onPage={(page) => navigate({ page })}
-          />
-        )}
-      </section>
+      <Tabs
+        asChild
+        className="list block"
+        value={view}
+        onValueChange={(next) => navigate({ view: next as JobView, page: 0 })}
+      >
+        <section>
+          <JobsToolbar navigation={navigation} />
+          <TabsContent value={view}>
+            {!list.length ? (
+              <div className="empty">
+                No matching jobs
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    navigate({
+                      view: "all",
+                      query: "",
+                      status: "",
+                      sort: "",
+                      page: 0,
+                    })
+                  }
+                >
+                  Show all jobs
+                </Button>
+              </div>
+            ) : view === "pipeline" ? (
+              <JobsBoard
+                jobs={list}
+                save={save}
+                savingIds={savingIds}
+                onOpen={onOpen}
+              />
+            ) : (
+              <JobsTable
+                jobs={list}
+                view={view}
+                page={page}
+                save={save}
+                savingIds={savingIds}
+                onOpen={onOpen}
+                onPage={(page) => navigate({ page })}
+              />
+            )}
+          </TabsContent>
+        </section>
+      </Tabs>
       <JobDialog
         job={selected}
         save={save}

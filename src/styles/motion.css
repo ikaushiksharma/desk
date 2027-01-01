@@ -28,9 +28,7 @@
   }
 }
 [data-slot="dialog-overlay"],
-[data-slot="dialog-content"],
-[data-slot="select-content"],
-[data-slot="accordion-content"] {
+[data-slot="dialog-content"] {
   --exit: 150ms;
   transition-property: opacity, scale;
   transition-duration: var(--exit);
@@ -56,32 +54,6 @@
     scale: 0.98;
   }
 }
-[data-slot="select-content"][data-state="closed"] {
-  scale: 0.97;
-}
-[data-slot="accordion-content"] {
-  interpolate-size: allow-keywords;
-  transition-property: height, opacity;
-  &[data-state="open"] {
-    height: auto;
-    @starting-style {
-      height: 0;
-      opacity: 0;
-    }
-  }
-  &[data-state="closed"] {
-    height: 0;
-  }
-}
-/* Radix temporarily sets an inline 0s duration when measuring the panel. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-slot="accordion-content"][data-state="closed"] {
-    transition-duration: var(--exit) !important;
-  }
-  [data-slot="accordion-content"][data-state="open"]:not([hidden]) {
-    transition-duration: 190ms !important;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
@@ -89,9 +61,7 @@
   }
   .center section,
   [data-slot="dialog-overlay"],
-  [data-slot="dialog-content"],
-  [data-slot="select-content"],
-  [data-slot="accordion-content"] {
+  [data-slot="dialog-content"] {
     --exit: 80ms;
     transition: opacity 80ms linear !important;
     scale: none !important;

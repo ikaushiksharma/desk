@@ -51,6 +51,7 @@ export function Workspace({
   const Page = tab === "jobs" ? ApplicationsPage : PracticePage;
   return (
     <Tabs
+      className="block"
       value={tab}
       onValueChange={(next) =>
         navigation.navigate({ tab: next as SectionName })

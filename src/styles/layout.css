@@ -1,8 +1,6 @@
 .navbar,
 .brand,
 .account,
-.views,
-.views button,
 .title,
 .toolbar,
 .role,
@@ -76,11 +74,6 @@ h1 {
 .title p,
 .center p {
   margin-top: 6px;
-}
-.title [data-slot="button"] {
-  height: 38px;
-  padding: 0 15px;
-  gap: 8px;
 }
 
 .actions {

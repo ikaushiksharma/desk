@@ -1,5 +1,9 @@
 import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import type { Navigation } from "@/hooks/use-route";
 
 export function SearchBar({
@@ -10,9 +14,11 @@ export function SearchBar({
   placeholder: string;
 }) {
   return (
-    <div className="search">
-      <Search size={17} />
-      <Input
+    <InputGroup className="mr-auto md:w-72 lg:w-92">
+      <InputGroupAddon>
+        <Search />
+      </InputGroupAddon>
+      <InputGroupInput
         type="search"
         value={route.query}
         onChange={(event) =>
@@ -25,6 +31,6 @@ export function SearchBar({
         placeholder={placeholder}
         aria-label={placeholder}
       />
-    </div>
+    </InputGroup>
   );
 }

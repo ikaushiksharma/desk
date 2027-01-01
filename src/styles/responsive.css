@@ -4,19 +4,16 @@
     transition: background-color 120ms var(--desk-out);
   }
   .row:not(.headings):hover,
-  .pick[data-slot]:hover,
   .question:hover {
     background: #1e1d2b;
   }
   a:hover {
     text-decoration: underline;
   }
-  .role:hover,
-  .views button:hover,
-  .question [data-slot="accordion-trigger"]:hover {
+  .role:hover {
     color: var(--purple);
   }
-  .status[data-slot]:hover {
+  .status:hover {
     background: color-mix(in srgb, var(--tone) 19%, transparent);
   }
 }
@@ -38,12 +35,8 @@
   .account small {
     display: none;
   }
-  .toolbar .search {
-    width: 290px;
-  }
 }
 @media (max-width: 760px) {
-  .search input,
   form input {
     font-size: 1rem;
   }
@@ -54,10 +47,6 @@
     font-size: 1.5625rem;
   }
   .title p {
-    font-size: 0.8125rem;
-  }
-  .title [data-slot="button"] {
-    padding-inline: 10px;
     font-size: 0.8125rem;
   }
   .metrics {
@@ -82,22 +71,14 @@
     transform: scaleY(0.7);
     transform-origin: bottom;
   }
-  .toolbar,
-  .views {
+  .toolbar {
     padding-inline: 14px;
   }
   .views {
-    gap: 18px;
-  }
-  .toolbar .search {
-    width: 100%;
+    padding-inline: 10px;
   }
   .toolbar {
     padding-block: 14px;
-  }
-  .pick[data-slot] {
-    padding: 0 9px;
-    gap: 6px;
   }
   .row {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -126,12 +107,6 @@
   .row > :nth-child(5) {
     justify-self: end;
   }
-  .status[data-slot] {
-    font-size: 0.75rem;
-    gap: 5px;
-    padding: 0 7px;
-    height: 32px;
-  }
   .questionHead {
     display: none;
   }
@@ -156,20 +131,12 @@
   .question h3 {
     grid-column: 1/-1;
   }
-  .question [data-slot="accordion-trigger"] {
-    padding: 8px 0;
-    gap: 8px;
-  }
   .question time {
     font-size: 0.75rem;
     margin-left: 25px;
   }
-  [data-slot="accordion-content"] {
-    padding-inline: 20px;
-  }
-  [data-slot="accordion-item"] {
+  [data-slot="accordion"] {
     border-top: 1px solid var(--line);
-    border-bottom: 0;
   }
 }
 

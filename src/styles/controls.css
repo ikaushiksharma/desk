@@ -1,42 +1,15 @@
+/* Layout around the shadcn controls. Their look comes from components/ui. */
 .views {
-  gap: 26px;
+  padding: 8px 18px 0;
   border-bottom: 1px solid var(--line);
-  padding: 0 23px;
-  overflow: auto;
-  scrollbar-width: thin;
-}
-.views button {
-  gap: 7px;
-  white-space: nowrap;
-  font-size: 0.8125rem;
-  font-weight: 540;
-  padding: 18px 0 16px;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-}
-.views button[aria-pressed="true"] {
-  color: #c1acff;
-  border-color: #ab8fff;
+  overflow: auto hidden;
+  scrollbar-width: none;
 }
 .toolbar {
   padding: 18px 22px;
   gap: 10px;
   flex-wrap: wrap;
 }
-.search {
-  position: relative;
-  width: min(370px, 100%);
-  margin-right: auto;
-  color: var(--muted);
-}
-.search svg {
-  position: absolute;
-  left: 12px;
-  top: 11px;
-  pointer-events: none;
-}
-.search input,
-.pick[data-slot],
 form input {
   height: 39px;
   border-radius: 9px;
@@ -45,40 +18,21 @@ form input {
   background: #111119;
   color: var(--color-foreground);
 }
-.search input {
-  padding-left: 38px;
-}
-.pick[data-slot] {
-  gap: 9px;
-  background: #1d1d29;
-  padding-inline: 12px;
-  border-color: #393947;
-}
-[data-slot="select-content"],
-[data-slot="select-content"] [role="presentation"],
 [data-slot="dialog-content"] {
   overscroll-behavior: contain;
 }
-[data-slot="select-item"] {
-  padding: 8px 34px 8px 10px;
-  font-size: 0.875rem;
-}
-[data-slot="select-content"] {
-  box-shadow:
-    0 0 0 1px #454553,
-    0 12px 35px #0007;
-  border-radius: 11px;
-}
-.toolbar .pick {
-  max-width: 100%;
-  white-space: normal;
-  height: auto;
-  min-height: 39px;
-  overflow-wrap: anywhere;
-  text-align: left;
-}
-
 /* Clip instead of hide, so the toolbar can stick while a long list scrolls. */
 section.list {
   overflow: clip;
+}
+/* Larger targets for fingers. */
+@media (pointer: coarse) {
+  [data-slot="select-trigger"],
+  [data-slot="input-group"],
+  main [data-slot="button"]:not([data-size^="icon"]) {
+    min-height: 38px;
+  }
+  [data-slot="select-item"] {
+    min-height: 36px;
+  }
 }
