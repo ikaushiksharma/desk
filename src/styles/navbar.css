@@ -1,0 +1,140 @@
+/* A floating glass bar, only as wide as its contents. */
+html {
+  scroll-padding-top: var(--header);
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  height: var(--header);
+  /* The space beside the bar belongs to the page underneath. */
+  pointer-events: none;
+}
+/* Blur the page as it scrolls away beside the bar. */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(12px);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+/* Nothing is behind the bar at the top of the page, so fade the blur in. */
+@supports (animation-timeline: scroll()) {
+  header::before {
+    animation: blur-in linear both;
+    animation-timeline: scroll();
+    animation-range: 0 60px;
+  }
+}
+@keyframes blur-in {
+  from {
+    opacity: 0;
+  }
+}
+.navbar {
+  position: relative;
+  gap: 26px;
+  height: 54px;
+  max-width: 95%;
+  padding: 0 9px 0 13px;
+  border: 1px solid #ffffff17;
+  border-radius: 99px;
+  background: #1a1a2599;
+  backdrop-filter: blur(20px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 #ffffff12,
+    0 10px 34px #0007;
+  pointer-events: auto;
+}
+.navbar .brand {
+  gap: 9px;
+  font-size: 1.125rem;
+  font-weight: 680;
+}
+.navbar .brand span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.navbar .brand svg {
+  width: 17px;
+}
+.navbar [data-slot="tabs-list"] {
+  gap: 2px;
+  height: 38px;
+  padding: 0;
+  background: transparent;
+}
+.navbar [data-slot="tabs-trigger"] {
+  gap: 8px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 540;
+}
+.navbar [data-slot="tabs-trigger"]:hover {
+  color: var(--color-foreground);
+}
+.navbar [data-slot="tabs-trigger"][data-state="active"] {
+  border-color: #ffffff14;
+  background: #ffffff14;
+  color: var(--color-foreground);
+  box-shadow: none;
+}
+.navbar [data-slot="tabs-trigger"][data-state="active"] svg {
+  color: var(--purple);
+}
+.navbar .account {
+  gap: 4px;
+}
+.navbar .account span {
+  width: 30px;
+  height: 30px;
+  font-size: 0.6875rem;
+}
+.navbar .account [data-slot="button"] {
+  border-radius: 50%;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .navbar {
+    gap: 8px;
+    height: 50px;
+    padding-inline: 9px 7px;
+  }
+  /* Keep everything on one row: the logo and labels are enough. */
+  .navbar .brand {
+    gap: 0;
+    font-size: 0;
+  }
+  .navbar [data-slot="tabs-trigger"] {
+    padding-inline: 13px;
+  }
+  .navbar [data-slot="tabs-trigger"] svg,
+  .navbar .account span {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .navbar {
+    gap: 4px;
+  }
+  .navbar [data-slot="tabs-trigger"] {
+    padding-inline: 10px;
+    font-size: 0.75rem;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  header::before,
+  .navbar {
+    backdrop-filter: none;
+  }
+  .navbar {
+    background: #1a1a25;
+  }
+}

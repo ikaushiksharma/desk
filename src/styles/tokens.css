@@ -28,4 +28,6 @@
   --popover: var(--color-popover);
   --popover-foreground: var(--color-foreground);
   --radius: 12px;
+  /* Space the floating navigation bar takes at the top of the page. */
+  --header: 76px;
 }

@@ -35,7 +35,7 @@ export function WorkspaceHeader({
 
   return (
     <header>
-      <div className="wrap">
+      <div className="navbar">
         <Brand />
         <TabsList aria-label="Workspace">
           <TabsTrigger value="jobs">

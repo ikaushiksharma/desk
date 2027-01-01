@@ -21,9 +21,6 @@
   }
 }
 @media (max-width: 1000px) {
-  header .wrap {
-    gap: 18px;
-  }
   .metric button {
     padding: 15px;
   }
@@ -49,20 +46,6 @@
   .search input,
   form input {
     font-size: 1rem;
-  }
-  header .wrap {
-    height: auto;
-    flex-wrap: wrap;
-    padding: 14px 0 10px;
-    gap: 12px;
-  }
-  header [data-slot="tabs-list"] {
-    order: 3;
-    width: 100%;
-  }
-  header [data-slot="tabs-trigger"] {
-    padding-inline: 4px;
-    font-size: 0.8125rem;
   }
   main {
     padding-top: 22px;
@@ -191,15 +174,9 @@
 }
 
 @media (min-width: 761px) {
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    backdrop-filter: blur(14px);
-  }
   .list .toolbar {
     position: sticky;
-    top: 75px;
+    top: var(--header);
     z-index: 10;
     background: var(--surface);
     box-shadow: 0 1px 0 var(--line);
