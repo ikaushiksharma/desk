@@ -58,11 +58,11 @@ Practice uses the archive's dated level-two headings and top-level numbered prob
 
 Coding questions show a download instead of their text. The question's topic decides which:
 
-| Topic                  | Download                                                                               |
-| ---------------------- | -------------------------------------------------------------------------------------- |
-| JavaScript, TypeScript | `jsts-yyyy-mm-dd-function-name.ts` with the prompt as a comment above the starter code |
-| React, NestJS          | `yyyy-mm-dd.zip` holding a `yyyy-mm-dd` folder with the prompt as Markdown             |
-| SQL                    | `sql-yyyy-mm-dd-title.sql` with the prompt and expected output as comments             |
+| Topic                  | Download                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| JavaScript, TypeScript | `jsts-yyyy-mm-dd-function-name.ts` with the prompt as a comment above the starter code                                         |
+| React, NestJS          | `react-yyyy-mm-dd-title.zip` or `nest-yyyy-mm-dd-title.zip`, holding a folder of the same name with the prompt as a `.md` file |
+| SQL                    | `sql-yyyy-mm-dd-title.sql` with the prompt and expected output as comments                                                     |
 
 Files are built in the browser by `src/features/practice/starter/`. The function name comes from the starter code, then the prompt, then the title. Notion tables are not read, so write expected output as text or a code block.
 

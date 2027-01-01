@@ -15,6 +15,6 @@ export interface StarterFile {
   /** The file to work in, such as "jsts-2027-01-01-mark-valid.ts". */
   name: string;
   text: string;
-  /** Set when the file downloads inside a zipped folder of this name. */
+  /** Names the zip and the folder inside it, when the file downloads in one. */
   folder?: string;
 }

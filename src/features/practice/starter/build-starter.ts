@@ -62,23 +62,11 @@ function buildSql({ date, lines }: StarterQuestion) {
   return [`-- ${date}`, ...parts].join("\n\n");
 }
 
-const fence = ({ text, language }: PracticeLine) => {
-  const known = language && language !== "plain text" ? language : "";
-  return "```" + known + "\n" + text + "\n```";
-};
-
-/** The prompt as Markdown. */
-function buildMarkdown({ title, date, lines }: StarterQuestion) {
-  const [first, ...rest] = lines;
-  // The first line usually repeats the title.
-  const body = first?.text === title ? rest : lines;
-  return [
-    "# " + title,
-    date,
-    ...body.map((line) =>
-      line.code ? fence(line) : (line.markdown ?? line.text),
-    ),
-  ].join("\n\n");
+/** Notion labels prompts pasted as Markdown "plain text", so keep them as is. */
+function toMarkdown({ code, language, text, markdown }: PracticeLine) {
+  if (!code) return markdown ?? text;
+  if (!language || /^(plain text|markdown)$/i.test(language)) return text;
+  return "```" + language + "\n" + text + "\n```";
 }
 
 /** Builds the question's download, or returns null if its text is shown. */
@@ -104,7 +92,7 @@ export function buildStarter(question: StarterQuestion): StarterFile | null {
   return {
     kind,
     name: `${kind}-${title}.md`,
-    text: buildMarkdown(question) + "\n",
-    folder: date,
+    text: question.lines.map(toMarkdown).join("\n\n") + "\n",
+    folder: `${kind}-${date}-${title}`,
   };
 }

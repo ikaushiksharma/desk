@@ -131,7 +131,7 @@ test("SQL files comment everything except the statements", () => {
   );
 });
 
-test("React and NestJS prompts keep their Markdown in a dated folder", () => {
+test("React and NestJS prompts keep their Markdown in a named folder", () => {
   const part = (plain_text: string, more: Partial<RichText> = {}) => ({
     plain_text,
     ...more,
@@ -154,14 +154,21 @@ test("React and NestJS prompts keep their Markdown in a dated folder", () => {
   ]);
   const question = day!.questions[0]!;
   const react = buildStarter({ ...question, date })!;
-  assert.equal(react.folder, date);
+  assert.equal(react.folder, "react-2027-01-01-dependent-dropdowns");
   assert.equal(react.name, "react-dependent-dropdowns.md");
   assert.equal(
     react.text,
-    "# React · Dependent dropdowns\n\n2027-01-01\n\n" +
+    "React · Dependent dropdowns\n\n" +
       "- Type it as `useState<string>`. See [the docs](https://react.dev/)\n\n" +
       "```typescript\n  <Select />\n```\n",
   );
   const nest = build("Nest.js", "Nest.js · Build a rate limit guard");
   assert.equal(nest.name, "nest-rate-limit-guard.md");
+  assert.equal(nest.folder, "nest-2027-01-01-rate-limit-guard");
+  // Notion calls pasted Markdown "plain text". It must not be fenced again.
+  const prompt = "# Dropdowns\n\n- Load cities\n\n```tsx\n<Select />\n```";
+  assert.equal(
+    build("React", "React · Dropdowns", code(prompt, "plain text")).text,
+    prompt + "\n",
+  );
 });

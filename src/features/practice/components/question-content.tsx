@@ -50,9 +50,7 @@ function StarterDownload({ file }: { file: StarterFile }) {
         <Download />
         {downloadLabels[file.kind]}
       </Button>
-      <small>
-        {file.folder ? `${file.folder}.zip · ${file.name}` : file.name}
-      </small>
+      <small>{file.folder ? file.folder + ".zip" : file.name}</small>
     </div>
   );
 }
