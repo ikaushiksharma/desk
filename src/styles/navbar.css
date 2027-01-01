@@ -52,7 +52,6 @@ header::before {
 .navbar .brand {
   gap: 9px;
   font-size: 1.125rem;
-  font-weight: 680;
 }
 .navbar .brand span {
   width: 30px;
