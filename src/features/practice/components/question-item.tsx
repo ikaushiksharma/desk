@@ -1,5 +1,4 @@
 import { memo } from "react";
-import { ExternalLink } from "@/components/shared/external-link";
 import { StatusSelect } from "@/components/shared/option-select";
 import {
   AccordionContent,
@@ -9,9 +8,7 @@ import {
 import { practiceStatuses } from "@/lib/constants";
 import { formatDate } from "@/lib/dates";
 import type { PracticeLine, PracticeStatus } from "@/types/desk";
-import { QuestionLines } from "./question-lines";
-
-const archiveUrl = "https://www.notion.so/433b7e8dd527810ca35aebb86689928b#";
+import { QuestionContent } from "./question-content";
 
 export type SaveQuestion = (change: {
   id: string;
@@ -55,12 +52,12 @@ export const QuestionItem = memo(function QuestionItem({
         />
       </div>
       <AccordionContent>
-        <QuestionLines lines={lines} />
-        {id.length === 36 && (
-          <ExternalLink url={archiveUrl + id.replaceAll("-", "")}>
-            Open in Notion
-          </ExternalLink>
-        )}
+        <QuestionContent
+          title={title}
+          topic={topic}
+          date={date}
+          lines={lines}
+        />
       </AccordionContent>
     </AccordionItem>
   );

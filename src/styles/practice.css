@@ -56,6 +56,15 @@
   display: flex;
   width: fit-content;
 }
+.starter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.starter small {
+  overflow-wrap: anywhere;
+}
 pre {
   background: #101017;
   padding: 16px;

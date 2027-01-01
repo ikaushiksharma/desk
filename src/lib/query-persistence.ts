@@ -49,7 +49,7 @@ export const persistOptions: PersistQueryClientProviderProps["persistOptions"] =
   {
     persister: createIndexedDbPersister(),
     // Change this when the shape of Job or PracticeDay changes.
-    buster: "v1",
+    buster: "v2",
     // Show old rows while newer ones load. `staleTime` decides when to refetch.
     maxAge: Infinity,
     dehydrateOptions: {

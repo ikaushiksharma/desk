@@ -56,6 +56,16 @@ Job edits update only Status. The saved view filters reflect the Notion configur
 
 Practice uses the archive's dated level-two headings and top-level numbered problems, checkboxes and design, JavaScript and React prompts. Interview prep lists every parsed question across all dates. Search and filter by Pending, Needs revision or Done. The first status edit adds a linked Notion checkbox after the question. Desk uses an unchecked Practiced checkbox for Pending, an unchecked Needs revision checkbox for revision and a checked checkbox for Done. Existing Practiced checkboxes continue to work. If the question itself is a Notion checkbox, Desk uses its checked state and an orange background for revision. New archive formats or nested questions may require a parser update.
 
+Coding questions show a download instead of their text. The question's topic decides which:
+
+| Topic                  | Download                                                                               |
+| ---------------------- | -------------------------------------------------------------------------------------- |
+| JavaScript, TypeScript | `jsts-yyyy-mm-dd-function-name.ts` with the prompt as a comment above the starter code |
+| React, NestJS          | `yyyy-mm-dd.zip` holding a `yyyy-mm-dd` folder with the prompt as Markdown             |
+| SQL                    | `sql-yyyy-mm-dd-title.sql` with the prompt and expected output as comments             |
+
+Files are built in the browser by `src/features/practice/starter/`. The function name comes from the starter code, then the prompt, then the title. Notion tables are not read, so write expected output as text or a code block.
+
 Practice saves use a MongoDB lock per question in `practiceLocks`. If another browser tab is already saving the same question, Desk returns HTTP 409. Wait for the first save to finish and refresh before retrying. A stopped function's lock can be reclaimed after 90 seconds.
 
 The summary bars count items on the last 14 dates represented in the data. Jobs use Date Found and practice uses the set date. Hover over a bar for the date and count.

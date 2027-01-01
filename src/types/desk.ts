@@ -28,6 +28,10 @@ export interface PracticeLine {
   text: string;
   links: string[];
   code?: boolean;
+  /** Notion's language for a code block, such as "typescript". */
+  language?: string;
+  /** The text with Markdown formatting, when that differs from `text`. */
+  markdown?: string;
 }
 
 export interface Question {

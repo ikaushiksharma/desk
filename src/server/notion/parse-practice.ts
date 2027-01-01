@@ -44,6 +44,38 @@ function startsQuestion(block: Block, line: PracticeLine, topic: string) {
   );
 }
 
+/** Keeps inline code, named links and bullets for downloaded prompts. */
+function toMarkdown(block: Block, content: BlockContent) {
+  const text = content.rich_text
+    .map(({ plain_text, href, annotations }) => {
+      const part = annotations?.code ? "`" + plain_text + "`" : plain_text;
+      return href && !plain_text.includes(href) ? `[${part}](${href})` : part;
+    })
+    .join("")
+    .trim();
+  return block.type === "bulleted_list_item" ? "- " + text : text;
+}
+
+function readLine(block: Block, content: BlockContent): PracticeLine {
+  const links = content.rich_text.map((part) => part.href);
+  const line: PracticeLine = {
+    text: plain(content.rich_text).trim(),
+    links: [...new Set(links.filter((link) => !!link))] as string[],
+  };
+  if (block.type === "code") {
+    // Keep the first line's indentation.
+    const code = plain(content.rich_text).replace(/^(?:[ \t]*\n)+/, "");
+    return {
+      ...line,
+      text: code.trimEnd(),
+      code: true,
+      language: content.language,
+    };
+  }
+  const markdown = toMarkdown(block, content);
+  return markdown === line.text ? line : { ...line, markdown };
+}
+
 function readTitle(content: BlockContent, text: string) {
   const [first] = content.rich_text;
   const title = first?.annotations?.bold
@@ -77,12 +109,7 @@ export function parsePractice(blocks: Block[]) {
       continue;
     }
 
-    const links = content.rich_text.map((part) => part.href);
-    const line: PracticeLine = {
-      text,
-      links: [...new Set(links.filter((link) => !!link))] as string[],
-      code: block.type === "code",
-    };
+    const line = readLine(block, content);
     const topic = ["paragraph", "heading_3", "to_do"].includes(block.type)
       ? promptTopic(text)
       : "";

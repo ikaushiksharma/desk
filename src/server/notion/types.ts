@@ -2,13 +2,15 @@
 export interface RichText {
   plain_text: string;
   href?: string | null;
-  annotations?: { bold?: boolean };
+  annotations?: { bold?: boolean; code?: boolean };
 }
 
 export interface BlockContent {
   rich_text: RichText[];
   checked?: boolean;
   color?: string;
+  /** Set on code blocks. */
+  language?: string;
 }
 
 /** Notion stores a block's content under a key named after its type. */
