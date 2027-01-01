@@ -1,6 +1,7 @@
 import type { PracticeLine } from "../../../types/desk.ts";
 
-export type StarterKind = "jsts" | "react" | "nest" | "sql";
+export type StarterKind =
+  "jsts" | "sql" | "react" | "nest" | "machine-coding" | "spring-boot";
 
 /** The parts of a question that its starter file is built from. */
 export interface StarterQuestion {

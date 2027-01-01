@@ -9,6 +9,8 @@ export function starterKind(topic: string): StarterKind | null {
   if (/^react(js)?(-|$)/.test(name)) return "react";
   if (/^nest(js)?(-|$)/.test(name)) return "nest";
   if (/^(\w+-)?(sql|mysql|postgresql)(-|$)/.test(name)) return "sql";
+  if (/^machine-?coding(-|$)/.test(name)) return "machine-coding";
+  if (/^((java-)?spring-?boot(-|$)|spring$)/.test(name)) return "spring-boot";
   return null;
 }
 

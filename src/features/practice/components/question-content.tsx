@@ -16,6 +16,8 @@ const downloadLabels: Record<StarterKind, string> = {
   jsts: "Download starter file",
   react: "Download prompt folder",
   nest: "Download prompt folder",
+  "machine-coding": "Download prompt folder",
+  "spring-boot": "Download prompt folder",
   sql: "Download SQL file",
 };
 

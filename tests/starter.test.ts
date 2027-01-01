@@ -31,6 +31,11 @@ test("topics choose the download", () => {
     ["NestJS", "nest"],
     ["SQL", "sql"],
     ["PostgreSQL", "sql"],
+    ["Machine coding", "machine-coding"],
+    ["Machine-coding round", "machine-coding"],
+    ["Spring Boot", "spring-boot"],
+    ["SpringBoot", "spring-boot"],
+    ["Spring", "spring-boot"],
     ["DSA", null],
     ["System design", null],
     ["JSON", null],
@@ -165,6 +170,15 @@ test("React and NestJS prompts keep their Markdown in a named folder", () => {
   const nest = build("Nest.js", "Nest.js · Build a rate limit guard");
   assert.equal(nest.name, "nest-rate-limit-guard.md");
   assert.equal(nest.folder, "nest-2027-01-01-rate-limit-guard");
+  for (const [topic, folder] of [
+    ["Machine coding", "machine-coding-2027-01-01-parking-lot"],
+    ["Spring Boot", "spring-boot-2027-01-01-parking-lot"],
+  ] as const) {
+    const title = topic + " (45 min): Build a parking lot";
+    const file = build(topic, title, text("The prompt."));
+    assert.equal(file.folder, folder);
+    assert.equal(file.text, "The prompt.\n");
+  }
   // Notion calls pasted Markdown "plain text". It must not be fenced again.
   const prompt = "# Dropdowns\n\n- Load cities\n\n```tsx\n<Select />\n```";
   assert.equal(
