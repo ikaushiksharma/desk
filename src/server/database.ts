@@ -10,6 +10,8 @@ export interface OwnerDocument {
   token: string;
   /** Login attempts since `window`. */
   attempts: number;
+  /** The same count for each caller, by the SHA-256 of its IP address. */
+  addresses?: Record<string, number>;
   window: Date;
 }
 export interface SessionDocument {
