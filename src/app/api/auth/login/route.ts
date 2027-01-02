@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   if (typeof username !== "string" || typeof password !== "string")
     return fail(400, "Invalid login.");
   try {
-    const result = await checkLogin(username, password);
+    const result = await checkLogin(request, username, password);
     if (result === "limited") return fail(429, "Try again in one minute.");
     if (result === "invalid")
       return fail(401, "Check your username and password.");

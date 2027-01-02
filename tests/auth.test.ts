@@ -97,6 +97,29 @@ test(
   },
 );
 
+test(
+  "a stranger guessing passwords does not lock the owner out",
+  integration,
+  async (t) => {
+    const db = await addOwner(t);
+    process.env.VERCEL = "1";
+    t.after(() => delete process.env.VERCEL);
+    const attempt = async (address: string, password: string) =>
+      (
+        await login(
+          post({ ...credentials, password }, { "x-real-ip": address }),
+        )
+      ).status;
+    for (let i = 0; i < 8; i++)
+      assert.equal(await attempt("203.0.113.9", "wrong"), 401);
+    assert.equal(await attempt("203.0.113.9", credentials.password), 429);
+    assert.equal(await attempt("198.51.100.7", credentials.password), 200);
+
+    await db.users.updateOne({ _id: "owner" }, { $set: { attempts: 200 } });
+    assert.equal(await attempt("198.51.100.8", "wrong"), 429);
+  },
+);
+
 test("reject cross-site and malformed sign-in requests", async () => {
   const status = async (request: Request) => (await login(request)).status;
   assert.equal(
